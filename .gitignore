@@ -4,6 +4,8 @@ target/
 !**/src/test/**/target/
 *.class
 
+/RELEASING.md
+
 ### STS ###
 .apt_generated
 .classpath

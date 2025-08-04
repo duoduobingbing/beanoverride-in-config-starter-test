@@ -5,7 +5,7 @@
 
     <groupId>io.github.duoduobingbing</groupId>
     <artifactId>beanoverride-in-config-starter-test</artifactId>
-    <version>1.0</version>
+    <version>1.1-SNAPSHOT</version>
     <name>beanoverride-in-config-starter-test</name>
     <url>https://github.com/duoduobingbing/beanoverrideinconfigstartertest</url>
     <description>Make it possible again to use BeanOverride test beans in configuration test classes</description>
@@ -68,7 +68,7 @@
         <project.build.sourceEncoding>${project.encoding}</project.build.sourceEncoding>
         <project.build.propertiesEncoding>${project.encoding}</project.build.propertiesEncoding>
 
-        <spring.boot.version>3.4.6</spring.boot.version>
+        <spring.boot.version>4.0.0-M1</spring.boot.version>
 
     </properties>
 
@@ -172,6 +172,9 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
                 <version>3.10.1</version>
+                <configuration>
+                    <failOnWarnings>false</failOnWarnings>
+                </configuration>
                 <executions>
                     <execution>
                         <phase>verify</phase>

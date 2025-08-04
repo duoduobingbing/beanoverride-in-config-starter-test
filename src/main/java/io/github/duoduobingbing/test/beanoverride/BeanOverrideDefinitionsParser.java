@@ -34,7 +34,7 @@ import java.util.stream.Collectors;
 /**
  * Class that is responsible for parsing &amp; finding {@link BeanOverride @BeanOverride} annotations in {@link Configuration @Configuration} classes.
  *
- * @see org.springframework.boot.test.mock.mockito.DefinitionsParser (deprecated but present in Spring Boot 3.4)
+ * see org.springframework.boot.test.mock.mockito.DefinitionsParser (deprecated but present in Spring Boot 3.4, 3.5, removed in 4.0)
  * @see org.springframework.test.context.bean.override.BeanOverrideHandler#processElement(AnnotatedElement, Class, BiConsumer)
  */
 public class BeanOverrideDefinitionsParser {
@@ -43,8 +43,8 @@ public class BeanOverrideDefinitionsParser {
 
     /**
      * Class that contains all found BeanOverrideHandlers (both for class-level and field-level).
-     * @param classLevelOverrideHandlers
-     * @param fieldBeanOverrideHandlerMap
+     * @param classLevelOverrideHandlers classLevelOverrideHandlers
+     * @param fieldBeanOverrideHandlerMap fieldBeanOverrideHandlerMap
      */
     public static record BeanOverrideHandlersPOJO(
             List<BeanOverrideHandler> classLevelOverrideHandlers,
