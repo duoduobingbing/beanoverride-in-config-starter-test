@@ -31,6 +31,7 @@ import org.springframework.test.annotation.DirtiesContext.ClassMode;
 import org.springframework.test.context.bean.override.mockito.MockReset;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.junit.jupiter.SpringExtensionConfig;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
@@ -40,8 +41,9 @@ import static org.mockito.BDDMockito.given;
  *
  */
 @ExtendWith(SpringExtension.class)
-//@ExtendWith(MockitoExtension.class)
-@Disabled("This fails in IntelliJ, but it is not that important, works fine when @ExtendWith(MockitoExtension.class) is used")
+@ExtendWith(MockitoExtension.class)
+@SpringExtensionConfig(useTestClassScopedExtensionContext = true)
+//@Disabled("This fails in IntelliJ, but it is not that important, works fine when @ExtendWith(MockitoExtension.class) is used")
 class MockitoTestExecutionListenerIntegrationTests {
 
 	@Nested
