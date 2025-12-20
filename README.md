@@ -1,4 +1,7 @@
 # beanoverride-in-config-starter-test
+
+[![Maven Central](https://maven-badges.sml.io/sonatype-central/io.github.duoduobingbing/beanoverride-in-config-starter-test/badge.svg?style=for-the-badge&a=1.1)](https://central.sonatype.com/artifact/io.github.duoduobingbing/beanoverride-in-config-starter-test/versions)
+
 Spring Boot Test Starter to make it possible again to use `@MockitoBean` in `@Configuration` for tests.
 
 ## Background
@@ -67,11 +70,13 @@ Just import via
 <dependency>
     <groupId>io.github.duoduobingbing</groupId>
     <artifactId>beanoverride-in-config-starter-test</artifactId>
-    <version>[1.0,)</version>
+    <version>1.1</version>
     <scope>test</scope>
 </dependency>
 ```
 inside your `pom.xml`.
+
+For other versions and dependency managers, see [Maven Central](https://central.sonatype.com/artifact/io.github.duoduobingbing/beanoverride-in-config-starter-test/versions)
 
 The dependency defines a new `ContextCustomizerFactory` that is autodiscovered via this dependency's `spring.factories` file.
 
@@ -132,6 +137,6 @@ Minimum Java Version: 21 (LTS)
 | *beanoverride-in-config* Version | Supported Spring Boot Version(s) |
 |----------------------------------|----------------------------------|
 | 1.0                              | 3.4.5-3.4.X[^1]<br>3.5.X         |
-| 1.1 *(not released yet)*         | 4.0.0-4.0.X                      |
+| 1.1                              | 4.0.0-4.0.X                      |
 
 [^1]: ❌️ **Not supported**: Spring Boot ≦ 3.4.4 
