@@ -1,0 +1,40 @@
+name: Publish package to the Maven Central Repository
+on:
+  workflow_dispatch
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v6
+      # another option to having this handled by setup java would be to use https://github.com/crazy-max/ghaction-import-gpg beforehand
+      - name: Import GPG key
+        uses: crazy-max/ghaction-import-gpg@v6
+        with:
+          trust_level: 5
+          gpg_private_key: ${{ secrets.GPG_KEY_SONATYPE_RELEASES_RAW }}
+          passphrase: ${{ secrets.GPG_KEY_SONATYPE_RELEASES_PASSPHRASE }}
+          # get it via gpg --list-secret-keys --keyid-format long --with-keygrip --with-subkey-fingerprints
+          fingerprint: ${{ secrets.GPG_KEY_SONATYPE_FINGERPRINT }}
+      - name: Set up Maven Central Repository
+        uses: actions/setup-java@v5
+        with:
+          cache: 'maven'
+          cache-dependency-path: pom.xml
+          java-version: '21'
+          distribution: 'temurin'
+          server-id: central # Value of the distributionManagement/repository/id field of the pom.xml
+          server-username: MAVEN_USERNAME  # env variable for username in deploy
+          server-password: MAVEN_PASSWORD # env variable for token in deploy
+      - name: check gpg
+        run: |
+          gpg -K
+      - name: Publish package
+        # -Dgpg.keyname=${{ secrets.GPG_FINGERPRINT }}
+        run: mvn -P release -DskipTests=true --batch-mode deploy
+        env:
+          MAVEN_USERNAME: ${{ secrets.SONATYPE_MAVEN_TOKEN_USERNAME }}
+          MAVEN_PASSWORD: ${{ secrets.SONATYPE_MAVEN_TOKEN_PASSWORD }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_KEY_SONATYPE_RELEASES_PASSPHRASE }}
