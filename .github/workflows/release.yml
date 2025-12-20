@@ -6,6 +6,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    environment: maven-sonatype-deploy-env
     steps:
       - name: checkout
         uses: actions/checkout@v6
