@@ -132,6 +132,6 @@ Minimum Java Version: 21 (LTS)
 | *beanoverride-in-config* Version | Supported Spring Boot Version(s) |
 |----------------------------------|----------------------------------|
 | 1.0                              | 3.4.5-3.4.X[^1]<br>3.5.X         |
-| 1.1 *(not released yet)*         | 4.0.0                            |
+| 1.1 *(not released yet)*         | 4.0.0-4.0.X                      |
 
 [^1]: ❌️ **Not supported**: Spring Boot ≦ 3.4.4 
